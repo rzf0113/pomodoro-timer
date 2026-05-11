@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>番茄钟</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Title Bar -->
+  <div class="titlebar">
+    <span class="titlebar-drag">
+      <span class="app-icon">🍅</span> 番茄钟
+    </span>
+    <div class="titlebar-actions">
+      <button class="tb-btn" onclick="window.pomodoro.window.minimize()">─</button>
+      <button class="tb-btn tb-close" onclick="window.pomodoro.window.close()">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="container">
+
+    <!-- Timer Section -->
+    <div class="timer-section" id="timerSection">
+      <!-- Circular Progress -->
+      <svg class="progress-ring" viewBox="0 0 200 200">
+        <circle class="progress-bg" cx="100" cy="100" r="88" />
+        <circle class="progress-fill" id="progressFill" cx="100" cy="100" r="88"
+                stroke-dasharray="553" stroke-dashoffset="0" />
+      </svg>
+      <div class="timer-display">
+        <div class="timer-time" id="timerDisplay">25:00</div>
+        <div class="timer-status" id="timerStatus">工作时间</div>
+        <div class="timer-session" id="timerSession">第 1 / 4 个番茄</div>
+      </div>
+    </div>
+
+    <!-- Session Dots -->
+    <div class="session-dots" id="sessionDots">
+      <span class="dot active" data-idx="0"></span>
+      <span class="dot" data-idx="1"></span>
+      <span class="dot" data-idx="2"></span>
+      <span class="dot" data-idx="3"></span>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="btnStart">▶ 开始</button>
+      <button class="btn btn-secondary" id="btnPause" hidden>⏸ 暂停</button>
+      <button class="btn btn-secondary" id="btnResume" hidden>▶ 继续</button>
+      <button class="btn btn-ghost" id="btnReset">⏹ 重置</button>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Stats Section -->
+    <div class="section">
+      <div class="section-title">📊 今日统计</div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value" id="statSessions">0</div>
+          <div class="stat-label">已完成番茄</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statMinutes">0</div>
+          <div class="stat-label">专注分钟</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">连续天数</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Tasks Section -->
+    <div class="section">
+      <div class="section-title">📋 任务列表</div>
+      <div class="task-input-row">
+        <input type="text" class="task-input" id="taskInput" placeholder="添加新任务..." maxlength="100" />
+        <button class="btn btn-small btn-primary" id="btnAddTask">+</button>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Settings Section -->
+    <div class="section">
+      <div class="section-title" id="settingsToggle" style="cursor:pointer">
+        ⚙ 设置 <span class="toggle-arrow" id="settingsArrow">▾</span>
+      </div>
+      <div class="settings-panel" id="settingsPanel">
+        <div class="setting-row">
+          <label>工作时间</label>
+          <div class="setting-control">
+            <input type="number" class="setting-input" id="setWork" min="1" max="120" value="25" />
+            <span class="setting-unit">分钟</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>短休息</label>
+          <div class="setting-control">
+            <input type="number" class="setting-input" id="setShort" min="1" max="60" value="5" />
+            <span class="setting-unit">分钟</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>长休息</label>
+          <div class="setting-control">
+            <input type="number" class="setting-input" id="setLong" min="1" max="60" value="15" />
+            <span class="setting-unit">分钟</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>长休息间隔</label>
+          <div class="setting-control">
+            <input type="number" class="setting-input" id="setInterval" min="2" max="10" value="4" />
+            <span class="setting-unit">个番茄</span>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>自动开始休息</label>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="setAutoBreak" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="setting-row">
+          <label>自动开始工作</label>
+          <div class="setting-control">
+            <label class="switch">
+              <input type="checkbox" id="setAutoWork" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-full" id="btnSaveSettings">保存设置</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
